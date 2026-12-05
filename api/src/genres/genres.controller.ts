@@ -1,23 +1,42 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+} from '@nestjs/common';
+import { CreateGenreDto } from './dto/create-genre.dto';
+import { UpdateGenreDto } from './dto/update-genre.dto';
 import { GenresService } from './genres.service';
 
 @Controller('genres')
 export class GenresController {
   constructor(private readonly genresService: GenresService) {}
 
+  @Post()
+  create(@Body() createGenreDto: CreateGenreDto) {
+    return this.genresService.create(createGenreDto);
+  }
+
   @Get()
-  getAllGenres() {
+  findAll() {
     return this.genresService.findAll();
   }
 
-  @Post()
-  createGenre(
-    @Body()
-    body: {
-      name: string;
-      slug: string;
-    },
-  ) {
-    return this.genresService.create(body);
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.genresService.findOne(Number(id));
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateGenreDto: UpdateGenreDto) {
+    return this.genresService.update(Number(id), updateGenreDto);
+  }
+
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.genresService.remove(Number(id));
   }
 }
