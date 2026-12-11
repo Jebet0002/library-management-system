@@ -1,4 +1,4 @@
-import {
+﻿import {
   Injectable,
   NotFoundException,
   ConflictException,
@@ -8,6 +8,7 @@ import { BookingStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateSpaceDto } from './dto/create-space.dto';
 import { CreateBookingDto } from './dto/create-booking.dto';
+import { UpdateBookingStatusDto } from './dto/update-booking-status.dto';
 
 @Injectable()
 export class BookingService {
@@ -69,6 +70,29 @@ export class BookingService {
   findAllForAdmin() {
     return this.prisma.booking.findMany({
       orderBy: { createdAt: 'desc' },
+      include: {
+        user: true,
+        space: true,
+      },
+    });
+  }
+
+  async updateStatus(id: number, dto: UpdateBookingStatusDto) {
+    const existing = await this.prisma.booking.findUnique({
+      where: { id },
+    });
+
+    if (!existing) {
+      throw new NotFoundException(`Booking #${id} not found`);
+    }
+
+    return this.prisma.booking.update({
+      where: { id },
+      data: { status: dto.status },
+      include: {
+        user: true,
+        space: true,
+      },
     });
   }
 }
