@@ -8,9 +8,11 @@ import { GenresController } from './genres/genres.controller';
 import { GenresService } from './genres/genres.service';
 import { UsersController } from './users/users.controller';
 import { UsersService } from './users/users.service';
+import { BorrowModule } from './borrow/borrow.module';
+import { BookingModule } from './booking/booking.module';
 
 @Module({
-  imports: [],
+  imports: [BorrowModule, BookingModule],
   controllers: [
     AppController,
     BooksController,
